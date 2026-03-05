@@ -1,0 +1,146 @@
+# =============================================================================
+# Platform Registry — Media Performance Core
+# =============================================================================
+# Source of truth for platform configurations, objectives, and capabilities.
+# =============================================================================
+
+platforms:
+  meta:
+    display_name: "Meta Ads"
+    icon: "📘"
+    api_version: v19.0
+    supported_objectives:
+      - id: CONVERSIONS
+        name: "Conversions"
+        best_for: [e-commerce, lead-gen]
+        bid_strategies: [LOWEST_COST, COST_CAP, BID_CAP, ROAS_TARGET]
+      - id: LEAD_GENERATION
+        name: "Lead Generation"
+        best_for: [lead-gen, b2b]
+        bid_strategies: [LOWEST_COST, COST_CAP]
+      - id: TRAFFIC
+        name: "Traffic"
+        best_for: [content, awareness]
+        bid_strategies: [LOWEST_COST, COST_CAP]
+      - id: BRAND_AWARENESS
+        name: "Brand Awareness"
+        best_for: [branding, reach]
+        bid_strategies: [LOWEST_COST]
+      - id: APP_INSTALLS
+        name: "App Installs"
+        best_for: [mobile-apps]
+        bid_strategies: [LOWEST_COST, COST_CAP, BID_CAP]
+    ad_formats:
+      - single_image: { specs: "1080x1080, 1200x628", aspect_ratios: ["1:1", "1.91:1"] }
+      - carousel: { specs: "1080x1080", max_cards: 10 }
+      - video: { specs: "1080x1920 (9:16), 1080x1080 (1:1)", max_duration: "240s" }
+      - collection: { specs: "1200x628 cover + products" }
+      - instant_experience: { specs: "Full screen mobile" }
+    placements:
+      - facebook_feed
+      - instagram_feed
+      - instagram_stories
+      - instagram_reels
+      - facebook_stories
+      - audience_network
+      - messenger
+    tracking:
+      pixel: true
+      capi: true
+      offline_events: true
+    learning_phase:
+      min_events: 50
+      typical_duration: "3-7 days"
+
+  google:
+    display_name: "Google Ads"
+    icon: "🔍"
+    api_version: v16
+    supported_objectives:
+      - id: SALES
+        name: "Sales"
+        campaign_types: [SEARCH, SHOPPING, PERFORMANCE_MAX]
+        bid_strategies: [TARGET_CPA, TARGET_ROAS, MAXIMIZE_CONVERSIONS]
+      - id: LEADS
+        name: "Leads"
+        campaign_types: [SEARCH, DISPLAY, PERFORMANCE_MAX]
+        bid_strategies: [TARGET_CPA, MAXIMIZE_CONVERSIONS]
+      - id: WEBSITE_TRAFFIC
+        name: "Website Traffic"
+        campaign_types: [SEARCH, DISPLAY]
+        bid_strategies: [MAXIMIZE_CLICKS, MANUAL_CPC]
+      - id: BRAND_AWARENESS
+        name: "Brand Awareness & Reach"
+        campaign_types: [DISPLAY, VIDEO]
+        bid_strategies: [TARGET_CPM, MAXIMIZE_REACH]
+    campaign_types:
+      search:
+        ad_format: "Responsive Search Ads"
+        specs: "15 headlines (30 chars), 4 descriptions (90 chars)"
+      shopping:
+        ad_format: "Product Listing Ads"
+        requires: "Merchant Center feed"
+      display:
+        ad_format: "Responsive Display Ads"
+        specs: "Multiple images + headlines + descriptions"
+      video:
+        ad_format: "Video Ads (YouTube)"
+        specs: "In-stream, Bumper, Discovery"
+      performance_max:
+        ad_format: "Multi-format"
+        specs: "Assets across all Google surfaces"
+    tracking:
+      google_tag: true
+      enhanced_conversions: true
+      offline_import: true
+
+  tiktok:
+    display_name: "TikTok Ads"
+    icon: "🎵"
+    api_version: v1.3
+    supported_objectives:
+      - id: CONVERSIONS
+        name: "Website Conversions"
+        bid_strategies: [LOWEST_COST, COST_CAP]
+      - id: APP_INSTALL
+        name: "App Install"
+        bid_strategies: [LOWEST_COST, BID_CAP]
+      - id: TRAFFIC
+        name: "Traffic"
+        bid_strategies: [LOWEST_COST]
+      - id: REACH
+        name: "Reach"
+        bid_strategies: [LOWEST_COST]
+    ad_formats:
+      - in_feed: { specs: "9:16 video, 5-60s", recommended: "9-15s" }
+      - spark_ads: { specs: "Boost organic posts" }
+      - topview: { specs: "First ad on open, up to 60s" }
+    tracking:
+      pixel: true
+      events_api: true
+
+  linkedin:
+    display_name: "LinkedIn Ads"
+    icon: "💼"
+    api_version: "202401"
+    supported_objectives:
+      - id: LEAD_GENERATION
+        name: "Lead Generation"
+        ad_types: [SPONSORED_CONTENT, LEAD_GEN_FORMS]
+        bid_strategies: [CPC, CPM]
+      - id: BRAND_AWARENESS
+        name: "Brand Awareness"
+        ad_types: [SPONSORED_CONTENT, VIDEO]
+        bid_strategies: [CPM]
+      - id: WEBSITE_VISITS
+        name: "Website Visits"
+        ad_types: [SPONSORED_CONTENT, TEXT_ADS]
+        bid_strategies: [CPC]
+    ad_formats:
+      - single_image: { specs: "1200x627" }
+      - carousel: { specs: "1080x1080", max_cards: 10 }
+      - video: { specs: "1:1 or 16:9, up to 30min", recommended: "15-30s" }
+      - lead_gen_form: { specs: "In-platform form" }
+    tracking:
+      insight_tag: true
+      conversion_tracking: true

@@ -1,0 +1,165 @@
+# =============================================================================
+# Campaign Development Cycle (CDC) — Primary Workflow
+# =============================================================================
+# The main workflow for all media campaigns. Every campaign follows this cycle.
+# Inspired by AIOX Story Development Cycle (SDC).
+# =============================================================================
+
+workflow:
+  id: campaign-development-cycle
+  name: "Campaign Development Cycle"
+  version: "1.0.0"
+  description: |
+    Full lifecycle workflow for media campaigns, from strategy to optimization.
+    Covers 6 phases: Brief > Creative > Production > Launch > Monitor > Optimize.
+
+chain:
+  - step: 1
+    name: "Campaign Brief"
+    agent: "@strategist"
+    command: "*create-brief"
+    task: create-campaign-brief.md
+    output: "Campaign brief with objectives, KPIs, budget, and audience"
+    status_transition: "New → Briefed"
+    gate: null
+    condition: "Always required — no campaign without a brief"
+
+  - step: 2
+    name: "Media Plan"
+    agent: "@strategist"
+    command: "*media-plan"
+    task: create-media-plan.md
+    output: "Detailed media plan with platform allocation and structure"
+    status_transition: "Briefed → Planned"
+    gate: null
+    condition: "Always required after brief approval"
+    depends_on: [1]
+
+  - step: 3
+    name: "Creative Brief & Production"
+    agent: "@creative-director"
+    command: "*creative-brief"
+    task: create-creative-brief.md
+    output: "Creative assets approved and ready for launch"
+    status_transition: "Planned → Assets Ready"
+    gate: "brand-safety-gate"
+    condition: "Always required"
+    depends_on: [2]
+    parallel_tasks:
+      - agent: "@copywriter"
+        task: produce-copy.md
+        output: "Ad copy variations"
+      - agent: "@designer"
+        task: produce-visuals.md
+        output: "Visual assets (banners, videos)"
+
+  - step: 4
+    name: "Brand Safety Gate"
+    agent: "@compliance"
+    command: "*brand-safety-check"
+    task: brand-safety-gate.md
+    output: "Brand safety verdict: PASS / FAIL"
+    status_transition: "Assets Ready → Approved"
+    gate: "brand-safety"
+    gate_verdict:
+      PASS: "Continue to step 5"
+      FAIL: "Return to step 3 with specific feedback"
+    condition: "Always required before launch"
+    depends_on: [3]
+
+  - step: 5
+    name: "Campaign Launch"
+    agent: "@media-buyer"
+    command: "*launch"
+    task: launch-campaign.md
+    output: "Campaign live in target platform(s)"
+    status_transition: "Approved → Live"
+    gate: "pre-launch"
+    condition: "Brand safety gate MUST have passed"
+    depends_on: [4]
+
+  - step: 6
+    name: "Performance Monitoring"
+    agent: "@analyst"
+    command: "*report"
+    task: generate-performance-report.md
+    output: "Performance report with insights and recommendations"
+    status_transition: "Live → Monitored"
+    gate: "performance-gate"
+    condition: "Continuous — runs on schedule (daily/weekly)"
+    depends_on: [5]
+    schedule:
+      frequency: weekly
+      first_report: "7 days after launch"
+
+  - step: 7
+    name: "Optimization Loop"
+    agent: "@optimizer"
+    command: "*optimize"
+    task: optimize-campaign.md
+    output: "Optimizations applied with documented rationale"
+    status_transition: "Monitored → Optimized"
+    gate: "performance-gate"
+    condition: "Triggered by performance report recommendations"
+    depends_on: [6]
+    loop:
+      max_iterations: 12      # ~3 months of weekly optimization
+      cadence: weekly
+      exit_conditions:
+        - "Campaign end date reached"
+        - "Budget exhausted"
+        - "ROAS consistently above target for 4 weeks"
+        - "Manual stop by @strategist"
+
+# =============================================================================
+# Status Flow
+# =============================================================================
+statuses:
+  - name: "New"
+    description: "Campaign requested, no brief yet"
+  - name: "Briefed"
+    description: "Campaign brief created and approved"
+  - name: "Planned"
+    description: "Media plan created with channel allocation"
+  - name: "Assets Ready"
+    description: "Creative assets produced"
+  - name: "Approved"
+    description: "Brand safety gate passed"
+  - name: "Live"
+    description: "Campaign active in platform(s)"
+  - name: "Monitored"
+    description: "Performance being tracked"
+  - name: "Optimized"
+    description: "Active optimization in progress"
+  - name: "Completed"
+    description: "Campaign ended, final report generated"
+  - name: "Paused"
+    description: "Campaign paused (stop-loss or manual)"
+
+# =============================================================================
+# Handoff Matrix
+# =============================================================================
+handoffs:
+  strategist:
+    routes_to: [creative-director, media-buyer, analyst]
+    triggers: ["brief_approved", "media_plan_approved", "review_requested"]
+
+  creative-director:
+    routes_to: [compliance, strategist]
+    triggers: ["assets_ready", "brief_revision_needed"]
+
+  compliance:
+    routes_to: [media-buyer, creative-director]
+    triggers: ["brand_safety_passed", "brand_safety_failed"]
+
+  media-buyer:
+    routes_to: [analyst, optimizer, strategist]
+    triggers: ["campaign_launched", "stop_loss_triggered", "budget_issue"]
+
+  analyst:
+    routes_to: [optimizer, strategist, media-buyer]
+    triggers: ["report_generated", "critical_finding", "scaling_opportunity"]
+
+  optimizer:
+    routes_to: [analyst, media-buyer, strategist]
+    triggers: ["optimization_applied", "scaling_needed", "strategy_change_needed"]

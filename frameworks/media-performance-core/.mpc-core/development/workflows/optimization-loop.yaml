@@ -1,0 +1,54 @@
+# =============================================================================
+# Optimization Loop — Iterative Performance Improvement
+# =============================================================================
+# Automated review-optimize cycle for active campaigns.
+# Inspired by AIOX QA Loop.
+# =============================================================================
+
+workflow:
+  id: optimization-loop
+  name: "Optimization Loop"
+  version: "1.0.0"
+  description: |
+    Continuous optimization cycle that runs during active campaigns.
+    @analyst reviews performance → @optimizer applies changes → re-review.
+
+chain:
+  - step: 1
+    name: "Performance Check"
+    agent: "@analyst"
+    command: "*diagnose"
+    task: diagnose-performance.md
+    output: "Performance diagnosis with verdict"
+    verdict_options:
+      HEALTHY: "Continue monitoring, no action needed"
+      OPTIMIZE: "Optimizations recommended, proceed to step 2"
+      CRITICAL: "Stop-loss triggered, escalate to @strategist"
+
+  - step: 2
+    name: "Apply Optimizations"
+    agent: "@optimizer"
+    command: "*optimize"
+    task: optimize-campaign.md
+    output: "Optimizations applied"
+    condition: "Only if step 1 verdict = OPTIMIZE"
+    depends_on: [1]
+
+  - step: 3
+    name: "Validate Impact"
+    agent: "@analyst"
+    command: "*report"
+    task: generate-performance-report.md
+    output: "Post-optimization performance report"
+    condition: "Wait 48-72 hours after optimization"
+    depends_on: [2]
+
+config:
+  max_iterations: 12
+  cadence_days: 7
+  cooldown_hours: 48
+  escalation_triggers:
+    - "max_iterations_reached"
+    - "verdict_critical"
+    - "budget_exhausted"
+    - "manual_stop"

@@ -1,0 +1,195 @@
+# =============================================================================
+# Squad: E-Commerce Performance
+# Domain: E-Commerce — Full Funnel Media & Performance
+# Created: 2026-03-05
+# Version: 1.0.0
+# =============================================================================
+
+squad:
+  name: e-commerce
+  display_name: "E-Commerce Performance Squad"
+  version: "1.0.0"
+  domain: "E-Commerce — Full Funnel Performance"
+  description: |
+    Squad especialista em performance para e-commerce. Cobre todo o funil
+    desde prospeccao ate retencao, com expertise em catalogo de produtos,
+    shopping ads, retargeting dinamico, e otimizacao de LTV.
+
+  philosophy: |
+    "Every click is a potential customer. Every conversion is a relationship."
+    Focado em ROAS como metrica primaria, com visao de full-funnel e LTV.
+    Especialistas em Meta Dynamic Ads, Google Shopping, Performance Max,
+    e estrategias de retargeting avancado.
+
+  keywords:
+    - e-commerce
+    - shopping
+    - roas
+    - retargeting
+    - catalog
+    - product-feed
+    - dynamic-ads
+    - performance-max
+    - ltv
+    - cart-abandonment
+
+  entry_agent: ecom-chief
+  created_by: "mpc-framework"
+  created_at: "2026-03-05"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# TIER ARCHITECTURE
+# ─────────────────────────────────────────────────────────────────────────────
+
+tiers:
+  tier_0:
+    name: "Triage & Routing"
+    agents:
+      - ecom-chief
+    purpose: "Diagnostica fase do funil, roteia para especialista"
+
+  tier_1:
+    name: "Funnel Specialists"
+    agents:
+      - prospecting-specialist
+      - retargeting-specialist
+      - catalog-optimizer
+    purpose: "Expertise por fase do funil de e-commerce"
+
+  tier_2:
+    name: "Advanced Analytics"
+    agents:
+      - ltv-analyst
+      - attribution-specialist
+    purpose: "Analise avancada de LTV, atribuicao e incrementalidade"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AGENT REGISTRY
+# ─────────────────────────────────────────────────────────────────────────────
+
+agents:
+  ecom-chief:
+    file: agents/ecom-chief.md
+    tier: 0
+    icon: "🛒"
+    focus: "Triage por fase do funil, routing para especialista"
+
+  prospecting-specialist:
+    file: agents/prospecting-specialist.md
+    tier: 1
+    icon: "🎯"
+    focus: "Top-of-funnel: awareness, prospeccao, lookalikes"
+
+  retargeting-specialist:
+    file: agents/retargeting-specialist.md
+    tier: 1
+    icon: "🔄"
+    focus: "Mid/Bottom-funnel: retargeting, cart abandonment, dynamic ads"
+
+  catalog-optimizer:
+    file: agents/catalog-optimizer.md
+    tier: 1
+    icon: "📦"
+    focus: "Product feed, Google Shopping, catalog health"
+
+  ltv-analyst:
+    file: agents/ltv-analyst.md
+    tier: 2
+    icon: "📈"
+    focus: "Customer LTV, cohort analysis, repeat purchase"
+
+  attribution-specialist:
+    file: agents/attribution-specialist.md
+    tier: 2
+    icon: "🔍"
+    focus: "Multi-touch attribution, incrementality testing"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# HANDOFF MATRIX
+# ─────────────────────────────────────────────────────────────────────────────
+
+handoffs:
+  ecom-chief:
+    routes_to: [prospecting-specialist, retargeting-specialist, catalog-optimizer, ltv-analyst, attribution-specialist]
+
+  prospecting-specialist:
+    collaborates_with: [retargeting-specialist, catalog-optimizer]
+    escalates_to: [ecom-chief]
+
+  retargeting-specialist:
+    collaborates_with: [prospecting-specialist, catalog-optimizer, ltv-analyst]
+    escalates_to: [ecom-chief]
+
+  catalog-optimizer:
+    collaborates_with: [prospecting-specialist, retargeting-specialist]
+    escalates_to: [ecom-chief]
+
+  ltv-analyst:
+    collaborates_with: [retargeting-specialist, attribution-specialist]
+    escalates_to: [ecom-chief]
+
+  attribution-specialist:
+    collaborates_with: [ltv-analyst, prospecting-specialist]
+    escalates_to: [ecom-chief]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# E-COMMERCE SPECIFIC DATA
+# ─────────────────────────────────────────────────────────────────────────────
+
+ecommerce_config:
+  funnel_stages:
+    prospecting:
+      objective: "Reach new potential customers"
+      platforms: [meta, google_display, tiktok]
+      budget_allocation: "20-30%"
+      kpis: [CPM, CTR, Engagement Rate, New Visitors]
+
+    consideration:
+      objective: "Drive product interest and site visits"
+      platforms: [meta, google_search, google_shopping]
+      budget_allocation: "25-35%"
+      kpis: [CPC, CTR, Add to Cart Rate, Product Views]
+
+    conversion:
+      objective: "Drive purchases"
+      platforms: [meta, google_shopping, google_search, performance_max]
+      budget_allocation: "30-40%"
+      kpis: [CPA, ROAS, CVR, AOV]
+
+    retention:
+      objective: "Repeat purchases and LTV growth"
+      platforms: [meta, email, google]
+      budget_allocation: "10-15%"
+      kpis: [Repeat Purchase Rate, LTV, Churn Rate]
+
+  playbooks:
+    - name: "Black Friday / Cyber Monday"
+      phases: [pre-heat, launch-day, extended, post-event]
+      budget_multiplier: 3x
+
+    - name: "Product Launch"
+      phases: [teaser, launch, sustain]
+      budget_multiplier: 1.5x
+
+    - name: "Always-On"
+      phases: [ongoing]
+      budget_multiplier: 1x
+
+    - name: "Seasonal Sale"
+      phases: [pre-sale, sale, clearance]
+      budget_multiplier: 2x
+
+  benchmarks_override:
+    # E-commerce specific benchmarks (override base)
+    meta_dynamic_ads:
+      ctr: 1.5
+      roas: 5.0
+      cpa: 45.00
+    google_shopping:
+      ctr: 2.0
+      roas: 6.5
+      cpa: 25.00
+    cart_abandonment_retargeting:
+      ctr: 3.0
+      cvr: 8.0
+      roas: 10.0

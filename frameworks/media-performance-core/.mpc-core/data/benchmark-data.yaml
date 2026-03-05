@@ -1,0 +1,130 @@
+# =============================================================================
+# Benchmark Data — Media Performance Core
+# =============================================================================
+# Industry benchmarks by sector and platform.
+# Used by @strategist for KPI target setting and @analyst for comparison.
+# Sources: WordStream, Databox, industry reports (2024-2025 averages)
+# =============================================================================
+
+benchmarks:
+  e-commerce:
+    description: "E-commerce / Direct-to-Consumer"
+    meta:
+      ctr: 1.2          # %
+      cpc: 1.50          # BRL
+      cpm: 35.00         # BRL
+      cvr: 2.5           # %
+      cpa: 60.00         # BRL
+      roas: 4.0          # x
+      frequency_optimal: 2.5
+    google_search:
+      ctr: 3.5           # %
+      cpc: 2.00          # BRL
+      cvr: 3.5           # %
+      cpa: 55.00         # BRL
+      roas: 5.0          # x
+    google_shopping:
+      ctr: 1.8           # %
+      cpc: 0.80          # BRL
+      cvr: 2.8           # %
+      cpa: 28.00         # BRL
+      roas: 6.0          # x
+
+  lead_gen_b2c:
+    description: "Lead Generation B2C (education, services, health)"
+    meta:
+      ctr: 1.5           # %
+      cpc: 1.20          # BRL
+      cpm: 30.00         # BRL
+      cvr: 8.0           # % (lead form)
+      cpl: 15.00         # BRL
+      frequency_optimal: 2.0
+    google_search:
+      ctr: 4.0           # %
+      cpc: 3.00          # BRL
+      cvr: 5.0           # %
+      cpl: 60.00         # BRL
+
+  lead_gen_b2b:
+    description: "Lead Generation B2B (SaaS, consulting, enterprise)"
+    meta:
+      ctr: 0.8           # %
+      cpc: 3.50          # BRL
+      cpm: 45.00         # BRL
+      cvr: 3.0           # % (lead form)
+      cpl: 120.00        # BRL
+      frequency_optimal: 1.5
+    linkedin:
+      ctr: 0.5           # %
+      cpc: 15.00         # BRL
+      cpm: 80.00         # BRL
+      cvr: 4.0           # % (lead gen form)
+      cpl: 350.00        # BRL
+    google_search:
+      ctr: 3.0           # %
+      cpc: 8.00          # BRL
+      cvr: 3.5           # %
+      cpl: 230.00        # BRL
+
+  saas:
+    description: "SaaS / Software (trial signups, demos)"
+    meta:
+      ctr: 1.0           # %
+      cpc: 2.80          # BRL
+      cpm: 40.00         # BRL
+      cvr: 2.0           # %
+      cpa: 140.00        # BRL (trial signup)
+      frequency_optimal: 2.0
+    google_search:
+      ctr: 3.5           # %
+      cpc: 6.00          # BRL
+      cvr: 3.0           # %
+      cpa: 200.00        # BRL
+
+  local_business:
+    description: "Local Business (restaurants, clinics, stores)"
+    meta:
+      ctr: 1.8           # %
+      cpc: 0.80          # BRL
+      cpm: 20.00         # BRL
+      cvr: 5.0           # %
+      cpl: 16.00         # BRL
+      frequency_optimal: 3.0
+    google_search:
+      ctr: 5.0           # %
+      cpc: 1.50          # BRL
+      cvr: 6.0           # %
+      cpl: 25.00         # BRL
+
+  real_estate:
+    description: "Real Estate (property sales, rentals)"
+    meta:
+      ctr: 0.9           # %
+      cpc: 2.50          # BRL
+      cpm: 35.00         # BRL
+      cvr: 1.5           # %
+      cpl: 170.00        # BRL
+      frequency_optimal: 2.0
+    google_search:
+      ctr: 3.0           # %
+      cpc: 5.00          # BRL
+      cvr: 2.0           # %
+      cpl: 250.00        # BRL
+
+# Reference conversion rates by funnel stage
+funnel_benchmarks:
+  awareness:
+    reach_rate: 70       # % of target audience reached
+    video_view_rate: 25  # % of impressions that view 3s+
+  consideration:
+    ctr_benchmark: 1.5   # %
+    engagement_rate: 3.0  # %
+    video_completion: 15  # %
+  conversion:
+    landing_page_cvr: 3.0  # %
+    cart_add_rate: 8.0     # %
+    checkout_rate: 2.5     # %
+  retention:
+    repeat_purchase: 25    # %
+    email_open_rate: 20    # %
+    email_ctr: 3.0         # %

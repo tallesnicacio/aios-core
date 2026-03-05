@@ -1,0 +1,187 @@
+# =============================================================================
+# Media Performance Core — Configuration
+# =============================================================================
+# Central configuration for the MPC framework.
+# Follows AIOX 4-level hierarchy: Framework > Project > Local > Runtime
+# =============================================================================
+
+project:
+  type: MEDIA_PERFORMANCE
+  version: 1.0.0
+  installedAt: '2026-03-05T00:00:00Z'
+
+# Campaign Management
+campaigns:
+  location: docs/campaigns
+  activeLocation: docs/campaigns/active
+  completedLocation: docs/campaigns/completed
+  reportsLocation: docs/reports
+  playbooksLocation: docs/playbooks
+  briefTemplate: .mpc-core/development/templates/campaign-brief-tmpl.md
+  mediaplanTemplate: .mpc-core/development/templates/media-plan-tmpl.md
+  reportTemplate: .mpc-core/development/templates/performance-report-tmpl.md
+
+# Platform Integrations
+platforms:
+  meta:
+    enabled: true
+    api_version: v19.0
+    features:
+      - campaign_management
+      - audience_insights
+      - creative_library
+      - conversion_api
+    default_objectives:
+      - CONVERSIONS
+      - LEAD_GENERATION
+      - TRAFFIC
+      - BRAND_AWARENESS
+  google:
+    enabled: true
+    api_version: v16
+    features:
+      - search_ads
+      - display_ads
+      - shopping
+      - youtube
+      - analytics
+      - performance_max
+    default_objectives:
+      - SALES
+      - LEADS
+      - WEBSITE_TRAFFIC
+      - BRAND_AWARENESS
+  tiktok:
+    enabled: false
+    api_version: v1.3
+    features:
+      - in_feed_ads
+      - spark_ads
+      - audience_management
+  linkedin:
+    enabled: false
+    api_version: '202401'
+    features:
+      - sponsored_content
+      - lead_gen_forms
+      - conversation_ads
+
+# Performance Thresholds (Constitution Article V)
+performance:
+  gates:
+    cpa:
+      warn_threshold: 1.2      # 120% of target
+      block_threshold: 1.5     # 150% of target
+    roas:
+      warn_threshold: 0.9      # 90% of target
+      block_threshold: 0.7     # 70% of target
+    ctr:
+      warn_threshold: 0.5      # 50% of benchmark
+      block_threshold: 0.3     # 30% of benchmark
+    frequency:
+      warn_threshold: 3.0
+      block_threshold: 5.0
+    budget_pace:
+      warn_threshold: 1.2      # 120% daily pace
+      block_threshold: 1.5     # 150% daily pace
+  scaling:
+    min_data_days: 7            # Minimum days before scaling
+    max_increment: 0.2          # Maximum 20% budget increase per adjustment
+    cooldown_hours: 24          # Hours between scaling adjustments
+  stop_loss:
+    enabled: true
+    auto_pause: true
+    review_required: true
+
+# Budget Management (Constitution Article VI)
+budget:
+  currency: BRL
+  reallocation_approval_threshold: 0.1  # 10% requires @strategist approval
+  daily_reporting: true
+  weekly_projections: true
+  alerts:
+    overspend_threshold: 0.1            # Alert at 10% overspend
+    underspend_threshold: 0.2           # Alert at 20% underspend
+
+# Brand Safety (Constitution Article IV)
+brandSafety:
+  enabled: true
+  auto_pause_on_violation: true
+  negative_placement_lists:
+    update_frequency: weekly
+  content_categories_blocked:
+    - adult
+    - violence
+    - hate_speech
+    - fake_news
+    - drugs
+  regulated_sectors:
+    - health
+    - finance
+    - gambling
+    - alcohol
+    - politics
+
+# Agent Configuration
+agents:
+  location: .mpc-core/development/agents
+  memory_enabled: true
+  handoff_protocol: true
+  greeting:
+    preference: auto
+    show_campaign_status: true
+
+# Data Layer
+data:
+  location: .mpc-core/data
+  entity_registry: .mpc-core/data/entity-registry.yaml
+  platform_registry: .mpc-core/data/platform-registry.yaml
+  benchmark_data: .mpc-core/data/benchmark-data.yaml
+  audience_segments: .mpc-core/data/audience-segments.yaml
+
+# Squads (vertical expansion)
+squads:
+  location: squads
+  available:
+    - e-commerce
+    - saas
+    - local-business
+    - b2b
+  autoLoad: false
+
+# Reporting
+reporting:
+  frequency: weekly
+  auto_generate: true
+  formats:
+    - markdown
+    - json
+  include:
+    - kpi_summary
+    - channel_breakdown
+    - creative_performance
+    - audience_insights
+    - budget_tracking
+    - recommendations
+
+# Quality Gates
+qualityGates:
+  pre_launch:
+    checklist: .mpc-core/development/checklists/pre-launch-checklist.md
+    required: true
+  brand_safety:
+    checklist: .mpc-core/development/checklists/brand-safety-checklist.md
+    required: true
+  performance:
+    checklist: .mpc-core/development/checklists/performance-gate-checklist.md
+    required: true
+    frequency: daily
+
+# Workflows
+workflows:
+  location: .mpc-core/development/workflows
+  primary:
+    - campaign-development-cycle
+    - optimization-loop
+    - reporting-cycle
+    - creative-refresh-cycle

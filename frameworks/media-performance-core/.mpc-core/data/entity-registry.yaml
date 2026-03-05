@@ -1,0 +1,133 @@
+# =============================================================================
+# Entity Registry — Media Performance Core
+# =============================================================================
+# Central index of all framework entities: agents, tasks, templates, etc.
+# =============================================================================
+
+metadata:
+  version: 1.0.0
+  framework: mpc
+  generated: "2026-03-05"
+  total_entities: 25
+
+agents:
+  - id: strategist
+    path: .mpc-core/development/agents/strategist.md
+    layer: L2
+    persona: Sofia
+    icon: "🎯"
+    authority: [channel_mix, budget_split, kpi_targets, media_plan_approval]
+
+  - id: media-buyer
+    path: .mpc-core/development/agents/media-buyer.md
+    layer: L2
+    persona: Marcus
+    icon: "💰"
+    authority: [budget_allocation, bid_management, campaign_launch, campaign_pause]
+
+  - id: analyst
+    path: .mpc-core/development/agents/analyst.md
+    layer: L2
+    persona: Ana
+    icon: "📊"
+    authority: [performance_diagnosis, attribution, statistical_testing, benchmarking]
+
+tasks:
+  - id: create-campaign-brief
+    path: .mpc-core/development/tasks/create-campaign-brief.md
+    layer: L2
+    owner: strategist
+    type: creation
+    gate: null
+
+  - id: create-media-plan
+    path: .mpc-core/development/tasks/create-media-plan.md
+    layer: L2
+    owner: strategist
+    type: creation
+    gate: null
+
+  - id: launch-campaign
+    path: .mpc-core/development/tasks/launch-campaign.md
+    layer: L2
+    owner: media-buyer
+    type: execution
+    gate: pre-launch
+
+  - id: optimize-campaign
+    path: .mpc-core/development/tasks/optimize-campaign.md
+    layer: L2
+    owner: media-buyer
+    type: optimization
+    gate: performance-gate
+
+  - id: generate-performance-report
+    path: .mpc-core/development/tasks/generate-performance-report.md
+    layer: L2
+    owner: analyst
+    type: analysis
+    gate: null
+
+templates:
+  - id: campaign-brief-tmpl
+    path: .mpc-core/development/templates/campaign-brief-tmpl.md
+    layer: L2
+    used_by: [create-campaign-brief]
+
+  - id: media-plan-tmpl
+    path: .mpc-core/development/templates/media-plan-tmpl.md
+    layer: L2
+    used_by: [create-media-plan]
+
+  - id: performance-report-tmpl
+    path: .mpc-core/development/templates/performance-report-tmpl.md
+    layer: L2
+    used_by: [generate-performance-report]
+
+checklists:
+  - id: pre-launch-checklist
+    path: .mpc-core/development/checklists/pre-launch-checklist.md
+    layer: L2
+    gate_type: BLOCK
+    owner: media-buyer
+
+  - id: brand-safety-checklist
+    path: .mpc-core/development/checklists/brand-safety-checklist.md
+    layer: L2
+    gate_type: BLOCK
+    owner: compliance
+
+  - id: performance-gate-checklist
+    path: .mpc-core/development/checklists/performance-gate-checklist.md
+    layer: L2
+    gate_type: BLOCK/WARN
+    owner: analyst
+
+workflows:
+  - id: campaign-development-cycle
+    path: .mpc-core/development/workflows/campaign-development-cycle.yaml
+    layer: L2
+    type: primary
+    steps: 7
+
+  - id: optimization-loop
+    path: .mpc-core/development/workflows/optimization-loop.yaml
+    layer: L2
+    type: iterative
+    steps: 3
+
+data:
+  - id: platform-registry
+    path: .mpc-core/data/platform-registry.yaml
+    layer: L3
+    type: reference
+
+  - id: benchmark-data
+    path: .mpc-core/data/benchmark-data.yaml
+    layer: L3
+    type: reference
+
+  - id: entity-registry
+    path: .mpc-core/data/entity-registry.yaml
+    layer: L3
+    type: index
