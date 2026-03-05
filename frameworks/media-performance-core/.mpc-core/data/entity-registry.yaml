@@ -5,10 +5,10 @@
 # =============================================================================
 
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   framework: mpc
   generated: "2026-03-05"
-  total_entities: 25
+  total_entities: 42
 
 agents:
   - id: strategist
@@ -31,6 +31,55 @@ agents:
     persona: Ana
     icon: "📊"
     authority: [performance_diagnosis, attribution, statistical_testing, benchmarking]
+
+  - id: creative-director
+    path: .mpc-core/development/agents/creative-director.md
+    layer: L2
+    persona: Clara
+    icon: "🎨"
+    authority: [creative_brief, creative_approval, ab_test_design, brand_enforcement]
+
+  - id: copywriter
+    path: .mpc-core/development/agents/copywriter.md
+    layer: L2
+    persona: Carlos
+    icon: "✍️"
+    authority: [ad_copy, headlines, ctas, copy_variations]
+
+  - id: designer
+    path: .mpc-core/development/agents/designer.md
+    layer: L2
+    persona: Diana
+    icon: "🖼️"
+    authority: [visual_production, format_specs, visual_ab_tests, asset_library]
+
+  - id: compliance
+    path: .mpc-core/development/agents/compliance.md
+    layer: L2
+    persona: Camila
+    icon: "🛡️"
+    authority: [brand_safety_gate, regulated_sectors, platform_policy, lgpd]
+
+  - id: seo-specialist
+    path: .mpc-core/development/agents/seo-specialist.md
+    layer: L2
+    persona: Sebastian
+    icon: "🔍"
+    authority: [keyword_strategy, search_structure, negative_keywords, quality_score]
+
+  - id: social-manager
+    path: .mpc-core/development/agents/social-manager.md
+    layer: L2
+    persona: Sara
+    icon: "📱"
+    authority: [organic_strategy, editorial_calendar, content_pillars, community]
+
+  - id: optimizer
+    path: .mpc-core/development/agents/optimizer.md
+    layer: L2
+    persona: Otto
+    icon: "⚡"
+    authority: [automation_rules, bid_adjustments, dayparting, scaling]
 
 tasks:
   - id: create-campaign-brief
@@ -67,6 +116,34 @@ tasks:
     owner: analyst
     type: analysis
     gate: null
+
+  - id: create-creative-brief
+    path: .mpc-core/development/tasks/create-creative-brief.md
+    layer: L2
+    owner: creative-director
+    type: creation
+    gate: null
+
+  - id: produce-copy
+    path: .mpc-core/development/tasks/produce-copy.md
+    layer: L2
+    owner: copywriter
+    type: production
+    gate: null
+
+  - id: produce-visuals
+    path: .mpc-core/development/tasks/produce-visuals.md
+    layer: L2
+    owner: designer
+    type: production
+    gate: null
+
+  - id: brand-safety-gate
+    path: .mpc-core/development/tasks/brand-safety-gate.md
+    layer: L2
+    owner: compliance
+    type: gate
+    gate: brand-safety
 
 templates:
   - id: campaign-brief-tmpl
@@ -127,7 +204,25 @@ data:
     layer: L3
     type: reference
 
+  - id: audience-segments
+    path: .mpc-core/data/audience-segments.yaml
+    layer: L3
+    type: reference
+
   - id: entity-registry
     path: .mpc-core/data/entity-registry.yaml
     layer: L3
     type: index
+
+rules:
+  - id: agent-authority
+    path: .mpc-core/development/agents/agent-authority.md
+    layer: L2
+    type: governance
+
+squads:
+  - id: e-commerce
+    path: squads/e-commerce/config.yaml
+    layer: L4
+    agents: 5
+    tiers: 3
